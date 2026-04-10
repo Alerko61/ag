@@ -5,241 +5,445 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AGPC SARL — Chauffage au Gaz | Caluire-et-Cuire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{--orange:#E8762A;--orange-light:#F0924D;--orange-dark:#C45E1A;--orange-bg:rgba(232,118,42,.08);--orange-bg2:rgba(232,118,42,.12);--dark:#1A1A1A;--darker:#111;--card-dark:#242424;--border-dark:#333;--white:#fff;--light-bg:#F7F5F2;--light-bg2:#EFECE8;--text-dark:#1A1A1A;--text-body:#444;--text-muted:#888;--text-white:#fff;--text-white-sec:#B0B0B0;--text-white-mut:#808080;--border-light:#E0DDD8;--shadow:0 2px 16px rgba(0,0,0,.06);--shadow-lg:0 8px 32px rgba(0,0,0,.10)}
+:root{
+  --orange:#E8762A;--orange-light:#F0924D;--orange-dark:#C45E1A;
+  --orange-bg:rgba(232,118,42,.06);--orange-bg2:rgba(232,118,42,.10);
+  --dark:#1A1A1A;--darker:#111;--card-dark:#242424;--border-dark:#333;
+  --white:#fff;--light-bg:#F8F6F3;--light-bg2:#F0EDE9;
+  --text-dark:#1A1A1A;--text-body:#555;--text-muted:#999;
+  --text-white:#fff;--text-white-sec:#B8B8B8;--text-white-mut:#777;
+  --border-light:#E5E1DC;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04);
+  --shadow:0 4px 20px rgba(0,0,0,.06);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.10);
+  --shadow-orange:0 8px 30px rgba(232,118,42,.25);
+  --radius:14px;--radius-lg:20px;
+  --ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(0,.55,.45,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--text-dark);overflow-x:hidden;background:var(--white)}
-h1,h2,h3,h4{font-family:'Playfair Display',serif}
+body{font-family:'DM Sans',sans-serif;color:var(--text-dark);overflow-x:hidden;background:var(--white);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Playfair Display',serif}
 a{text-decoration:none;color:inherit}
 .container{max-width:1200px;margin:0 auto;padding:0 24px}
-.btn-primary{background:var(--orange);color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans'}
-.btn-primary:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,118,42,.3)}
-.btn-outline-dark{background:0 0;color:var(--text-white);padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,.25);cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans'}
-.btn-outline-dark:hover{border-color:var(--orange);color:var(--orange)}
-.btn-outline-light{background:0 0;color:var(--text-dark);padding:10px 20px;border-radius:8px;font-weight:600;font-size:13px;border:2px solid var(--border-light);cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans'}
-.btn-outline-light:hover{border-color:var(--orange);color:var(--orange)}
 
-/* TOP BAR */
-.top-bar{background:var(--darker);border-bottom:1px solid var(--border-dark);padding:8px 0;font-size:13px;color:var(--text-white-sec)}
+/* ═══ REVEAL ANIMATIONS ═══ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .7s var(--ease),transform .7s var(--ease-spring)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.stagger-1{transition-delay:.05s}.stagger-2{transition-delay:.1s}.stagger-3{transition-delay:.15s}
+.stagger-4{transition-delay:.2s}.stagger-5{transition-delay:.25s}.stagger-6{transition-delay:.3s}
+
+/* ═══ BUTTONS ═══ */
+.btn-primary{
+  background:var(--orange);color:#fff;padding:13px 28px;border-radius:10px;
+  font-weight:600;font-size:14px;border:none;cursor:pointer;
+  transition:all .4s var(--ease);display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Sans';position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform .6s var(--ease);
+}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:var(--shadow-orange)}
+.btn-primary:active{transform:translateY(0);box-shadow:none}
+
+.btn-outline-dark{
+  background:0 0;color:var(--text-white);padding:13px 28px;border-radius:10px;
+  font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,.2);cursor:pointer;
+  transition:all .4s var(--ease);display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans';
+}
+.btn-outline-dark:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.btn-outline-light{
+  background:0 0;color:var(--text-dark);padding:11px 22px;border-radius:10px;
+  font-weight:600;font-size:13px;border:2px solid var(--border-light);cursor:pointer;
+  transition:all .4s var(--ease);display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans';
+}
+.btn-outline-light:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+
+/* ═══ TOP BAR ═══ */
+.top-bar{background:var(--darker);border-bottom:1px solid var(--border-dark);padding:9px 0;font-size:13px;color:var(--text-white-sec)}
 .top-bar .container{display:flex;justify-content:space-between;align-items:center}
-.top-bar a{color:var(--text-white-sec);transition:color .3s}.top-bar a:hover{color:var(--orange)}
-.top-bar-left{display:flex;gap:24px;align-items:center}
+.top-bar a{color:var(--text-white-sec);transition:color .3s var(--ease)}.top-bar a:hover{color:var(--orange)}
+.top-bar-left{display:flex;gap:28px;align-items:center}
 .top-bar-left svg{margin-right:6px;vertical-align:-2px}
-.top-bar-right{font-size:12px;letter-spacing:.5px}
+.top-bar-right{font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:500;color:var(--text-white-mut)}
 
-/* NAVBAR */
-.navbar{background:var(--dark);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--border-dark)}
-.navbar .container{display:flex;justify-content:space-between;align-items:center;height:70px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:44px;height:44px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center}
+/* ═══ NAVBAR ═══ */
+.navbar{background:var(--dark);position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--border-dark);transition:box-shadow .4s var(--ease)}
+.navbar.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.navbar .container{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:12px;transition:transform .3s var(--ease)}
+.logo:hover{transform:scale(1.02)}
+.logo-icon{width:44px;height:44px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease-spring)}
+.logo:hover .logo-icon{transform:rotate(-8deg) scale(1.05)}
 .logo-text h2{font-size:18px;font-weight:700;color:var(--text-white);line-height:1.1;letter-spacing:.5px}
-.logo-text span{font-family:'DM Sans';font-size:11px;color:var(--text-white-mut);font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+.logo-text span{font-family:'DM Sans';font-size:10px;color:var(--text-white-mut);font-weight:600;letter-spacing:2px;text-transform:uppercase}
 .nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{font-size:14px;font-weight:500;color:var(--text-white-sec);transition:color .3s;position:relative}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-white-sec);transition:all .3s var(--ease);position:relative;padding:4px 0}
 .nav-links a:hover{color:var(--text-white)}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--orange);transition:all .3s var(--ease);transform:translateX(-50%);border-radius:2px}
 .nav-links a:hover::after{width:100%}
 .nav-cta{display:flex;align-items:center;gap:16px}
-.nav-phone{font-size:14px;font-weight:600;color:var(--text-white);display:flex;align-items:center;gap:6px}
+.nav-phone{font-size:14px;font-weight:600;color:var(--text-white);display:flex;align-items:center;gap:6px;transition:color .3s var(--ease)}
+.nav-phone:hover{color:var(--orange)}
 .nav-phone svg{color:var(--orange)}
 .mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:0 0;border:none;padding:8px}
-.mobile-toggle span{width:24px;height:2px;background:var(--text-white);border-radius:2px}
+.mobile-toggle span{width:24px;height:2px;background:var(--text-white);border-radius:2px;transition:all .3s var(--ease)}
 
-/* HERO */
-.hero{background:var(--dark);position:relative;overflow:hidden;padding:80px 0 90px}
-.hero::before{content:'';position:absolute;top:-40%;right:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(232,118,42,.10) 0%,transparent 70%);pointer-events:none}
+/* ═══ HERO ═══ */
+.hero{background:var(--dark);position:relative;overflow:hidden;padding:90px 0 100px}
+.hero::before{content:'';position:absolute;top:-30%;right:-10%;width:800px;height:800px;background:radial-gradient(circle,rgba(232,118,42,.08) 0%,transparent 65%);pointer-events:none;animation:heroPulse 6s ease-in-out infinite alternate}
+@keyframes heroPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.15);opacity:1}}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:150px;background:linear-gradient(transparent,rgba(17,17,17,.4));pointer-events:none}
 .hero .container{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;position:relative;z-index:1}
-.hero-content h1{font-size:48px;line-height:1.15;margin-bottom:20px;font-weight:800;color:var(--text-white)}
-.highlight{color:var(--orange)}
-.hero-content>p{font-size:16px;color:var(--text-white-sec);line-height:1.7;margin-bottom:32px;max-width:500px}
-.hero-buttons{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap}
-.hero-badges{display:flex;gap:24px;flex-wrap:wrap}
-.hero-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-white-sec)}
-.hero-badge svg{color:var(--orange);flex-shrink:0}
+.hero-content h1{font-size:50px;line-height:1.12;margin-bottom:24px;font-weight:800;color:var(--text-white);letter-spacing:-.5px}
+.highlight{color:var(--orange);position:relative}
+.hero-content>p{font-size:16px;color:var(--text-white-sec);line-height:1.75;margin-bottom:36px;max-width:500px}
+.hero-buttons{display:flex;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:28px;flex-wrap:wrap}
+.hero-badge{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-white-sec);transition:color .3s var(--ease)}
+.hero-badge:hover{color:var(--orange)}
+.hero-badge svg{color:var(--orange);flex-shrink:0;transition:transform .3s var(--ease-spring)}
+.hero-badge:hover svg{transform:scale(1.2)}
 
-/* QUOTE FORM */
-.quote-form{background:var(--card-dark);border-radius:16px;padding:32px;border:1px solid var(--border-dark);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+/* ═══ QUOTE FORM ═══ */
+.quote-form{background:var(--card-dark);border-radius:var(--radius-lg);padding:36px;border:1px solid var(--border-dark);box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.quote-form:hover{transform:translateY(-4px);box-shadow:0 28px 70px rgba(0,0,0,.4)}
 .quote-form h3{font-size:22px;margin-bottom:4px;color:var(--text-white)}
 .quote-form .subtitle{color:var(--text-white-mut);font-size:13px;margin-bottom:24px}
 .form-group{margin-bottom:14px}
-.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--darker);border:1px solid var(--border-dark);border-radius:8px;color:var(--text-white);font-size:14px;font-family:'DM Sans';transition:border-color .3s}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:13px 16px;background:var(--darker);border:1px solid var(--border-dark);
+  border-radius:10px;color:var(--text-white);font-size:14px;font-family:'DM Sans';
+  transition:all .3s var(--ease);
+}
 .form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-white-mut)}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--orange)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,118,42,.12)}
 .form-group select{appearance:none;cursor:pointer;color:var(--text-white-mut)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-white-mut);margin-bottom:16px}
-.form-check input[type="checkbox"]{width:16px;height:16px;accent-color:var(--orange);flex-shrink:0;margin-top:2px}
-.quote-form .btn-primary{width:100%;justify-content:center;padding:14px;font-size:15px}
+.form-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-white-mut);margin-bottom:16px;line-height:1.5}
+.form-check input[type="checkbox"]{width:16px;height:16px;accent-color:var(--orange);flex-shrink:0;margin-top:2px;cursor:pointer}
+.quote-form .btn-primary{width:100%;justify-content:center;padding:15px;font-size:15px}
 
-/* LIGHT FORM */
+/* Light form */
 .form-light input,.form-light select,.form-light textarea{background:var(--light-bg)!important;border-color:var(--border-light)!important;color:var(--text-dark)!important}
 .form-light input::placeholder,.form-light textarea::placeholder{color:var(--text-muted)!important}
 .form-light select{color:var(--text-muted)!important}
 .form-light .form-check{color:var(--text-muted)!important}
+.form-light input:focus,.form-light select:focus,.form-light textarea:focus{box-shadow:0 0 0 3px rgba(232,118,42,.1)!important;border-color:var(--orange)!important}
 
-/* SECTION HEADERS */
-.section-label{text-align:center;margin-bottom:12px}
-.section-label span{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);position:relative;padding:0 20px}
-.section-label span::before,.section-label span::after{content:'';position:absolute;top:50%;width:40px;height:1px;background:var(--orange);opacity:.4}
-.section-label span::before{left:-30px}
-.section-label span::after{right:-30px}
-.section-title{text-align:center;font-size:36px;margin-bottom:12px;font-weight:700}
-.section-subtitle{text-align:center;font-size:15px;max-width:600px;margin:0 auto 48px;line-height:1.6}
-.sub-light{color:var(--text-body)}
-.sub-dark{color:var(--text-white-sec)}
+/* ═══ SECTION HEADERS ═══ */
+.section-label{text-align:center;margin-bottom:14px}
+.section-label span{
+  display:inline-flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--orange);
+}
+.section-label span::before,.section-label span::after{content:'';width:40px;height:1px;background:var(--orange);opacity:.35}
+.section-title{text-align:center;font-size:38px;margin-bottom:14px;font-weight:700;letter-spacing:-.3px}
+.section-subtitle{text-align:center;font-size:15px;max-width:580px;margin:0 auto 56px;line-height:1.7}
+.sub-light{color:var(--text-body)}.sub-dark{color:var(--text-white-sec)}
 
-/* SERVICES (white) */
-.services{background:var(--white);padding:80px 0}
+/* ═══ SERVICES (white) ═══ */
+.services{background:var(--white);padding:90px 0}
 .services .section-title{color:var(--text-dark)}
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:20px}
-.service-card{background:var(--white);border:1px solid var(--border-light);border-radius:14px;padding:28px 24px;transition:all .4s;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);transform:scaleX(0);transition:transform .4s}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.service-card{
+  background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius);
+  padding:32px 28px;transition:all .5s var(--ease);position:relative;overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-light));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
 .service-card:hover::before{transform:scaleX(1)}
-.service-card:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.service-icon{width:52px;height:52px;background:var(--orange-bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.service-icon svg{color:var(--orange)}
+.service-card:hover{border-color:rgba(232,118,42,.3);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-icon{
+  width:56px;height:56px;background:var(--orange-bg);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  transition:all .4s var(--ease-spring);
+}
+.service-card:hover .service-icon{background:var(--orange);transform:scale(1.05)}
+.service-card:hover .service-icon svg{color:white!important}
+.service-icon svg{color:var(--orange);transition:color .4s var(--ease)}
 .service-card h4{font-size:17px;margin-bottom:10px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
-.service-card p{font-size:13px;color:var(--text-body);line-height:1.6}
+.service-card p{font-size:13.5px;color:var(--text-body);line-height:1.65}
 
-/* STATS */
-.stats{background:var(--orange);padding:48px 0;position:relative;overflow:hidden}
-.stats::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 25%,rgba(255,255,255,.05) 25%,rgba(255,255,255,.05) 25.5%)}
+/* ═══ STATS ═══ */
+.stats{background:var(--orange);padding:52px 0;position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.05) 0%,transparent 50%,rgba(255,255,255,.05) 100%)}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;position:relative}
-.stat-item h3{font-size:42px;font-weight:800;color:#fff;line-height:1}
+.stat-item{transition:transform .3s var(--ease)}.stat-item:hover{transform:scale(1.05)}
+.stat-item h3{font-size:44px;font-weight:800;color:#fff;line-height:1;font-family:'Playfair Display',serif}
 .stat-item h3 sub{font-size:24px;vertical-align:baseline}
-.stat-item p{font-size:13px;color:rgba(255,255,255,.8);margin-top:6px;font-weight:500}
+.stat-item p{font-size:13px;color:rgba(255,255,255,.85);margin-top:8px;font-weight:500;letter-spacing:.3px}
 
-/* WHY US (dark) */
-.why-us{background:var(--dark);padding:80px 0}
+/* ═══ WHY US (dark) ═══ */
+.why-us{background:var(--dark);padding:90px 0}
 .why-us .section-title{color:var(--text-white)}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.why-card{text-align:center;padding:40px 28px}
-.why-icon{width:72px;height:72px;background:var(--orange-bg2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
-.why-icon svg{color:var(--orange)}
+.why-card{text-align:center;padding:44px 28px;border-radius:var(--radius-lg);transition:all .5s var(--ease)}
+.why-card:hover{background:rgba(255,255,255,.03)}
+.why-icon{
+  width:76px;height:76px;background:var(--orange-bg2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+  transition:all .5s var(--ease-spring);
+}
+.why-card:hover .why-icon{transform:scale(1.1) rotate(-5deg);background:var(--orange);box-shadow:var(--shadow-orange)}
+.why-icon svg{color:var(--orange);transition:color .4s var(--ease)}
+.why-card:hover .why-icon svg{color:#fff}
 .why-card h4{font-size:18px;margin-bottom:12px;font-family:'DM Sans';font-weight:700;color:var(--text-white)}
 .why-card p{font-size:14px;color:var(--text-white-sec);line-height:1.7}
 
-/* GALLERY (light bg) */
-.gallery{background:var(--light-bg);padding:80px 0}
+/* ═══ GALLERY (light bg) ═══ */
+.gallery{background:var(--light-bg);padding:90px 0}
 .gallery .section-title{color:var(--text-dark)}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
-.gallery-item{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--light-bg2);cursor:pointer;box-shadow:var(--shadow)}
-.gallery-item:hover .g-inner{transform:scale(1.05)}
-.g-inner{width:100%;height:100%;transition:transform .5s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
-.gallery-item .overlay{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .4s}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.gallery-item{
+  border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3;
+  background:var(--light-bg2);cursor:pointer;box-shadow:var(--shadow-sm);
+  transition:all .5s var(--ease);
+}
+.gallery-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.gallery-item:hover .g-inner{transform:scale(1.08)}
+.g-inner{width:100%;height:100%;transition:transform .7s var(--ease);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.gallery-item .overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(transparent 40%,rgba(26,26,26,.8));
+  opacity:0;transition:opacity .5s var(--ease);display:flex;align-items:flex-end;padding:20px;
+}
 .gallery-item:hover .overlay{opacity:1}
-.gallery-item .overlay span{color:#fff;font-size:13px;font-weight:600}
+.gallery-item .overlay span{color:#fff;font-size:14px;font-weight:600;transform:translateY(10px);transition:transform .4s var(--ease);transition-delay:.1s}
+.gallery-item:hover .overlay span{transform:translateY(0)}
 
-/* TESTIMONIALS (white) */
-.testimonials{background:var(--white);padding:80px 0}
+/* ═══ TESTIMONIALS (white) ═══ */
+.testimonials{background:var(--white);padding:90px 0}
 .testimonials .section-title{color:var(--text-dark)}
 .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.testimonial-card{background:var(--white);border:1px solid var(--border-light);border-radius:14px;padding:28px;box-shadow:var(--shadow)}
-.stars{display:flex;gap:3px;margin-bottom:16px}.stars svg{color:var(--orange)}
-.testimonial-card blockquote{font-size:14px;color:var(--text-body);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial-card{
+  background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius);
+  padding:32px;box-shadow:var(--shadow-sm);transition:all .5s var(--ease);
+}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(232,118,42,.2)}
+.stars{display:flex;gap:3px;margin-bottom:16px}
+.stars svg{color:var(--orange);transition:transform .3s var(--ease-spring)}
+.testimonial-card:hover .stars svg{transform:scale(1.15)}
+.testimonial-card blockquote{font-size:14px;color:var(--text-body);line-height:1.75;margin-bottom:22px;font-style:italic}
 .testimonial-author{display:flex;align-items:center;gap:12px}
-.author-avatar{width:40px;height:40px;border-radius:50%;background:var(--orange-bg2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--orange)}
+.author-avatar{
+  width:44px;height:44px;border-radius:50%;background:var(--orange-bg2);
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:14px;color:var(--orange);transition:all .4s var(--ease-spring);
+}
+.testimonial-card:hover .author-avatar{background:var(--orange);color:#fff}
 .author-info h5{font-size:14px;font-weight:600;font-family:'DM Sans';color:var(--text-dark)}
 .author-info span{font-size:12px;color:var(--text-muted)}
 
-/* ZONE (light bg) */
-.zone{background:var(--light-bg);padding:80px 0}
+/* ═══ ZONE ═══ */
+.zone{background:var(--light-bg);padding:90px 0}
 .zone .section-title{color:var(--text-dark)}
 .zone-content{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.zone-map{border-radius:14px;overflow:hidden;border:1px solid var(--border-light);height:350px;box-shadow:var(--shadow)}
+.zone-map{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-light);height:380px;box-shadow:var(--shadow);transition:all .5s var(--ease)}
+.zone-map:hover{box-shadow:var(--shadow-lg)}
 .zone-map iframe{width:100%;height:100%;border:0}
-.zone-info h4{font-size:20px;margin-bottom:16px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
-.zone-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.zone-tag{background:var(--white);border:1px solid var(--border-light);padding:6px 14px;border-radius:20px;font-size:13px;color:var(--text-body);transition:all .3s}
-.zone-tag:hover{border-color:var(--orange);color:var(--orange)}
-.zone-cta{background:var(--white);border:1px solid var(--border-light);border-radius:14px;padding:24px;margin-top:24px;box-shadow:var(--shadow)}
-.zone-cta h5{font-size:16px;margin-bottom:6px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
-.zone-cta p{font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.zone-info h4{font-size:20px;margin-bottom:18px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
+.zone-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.zone-tag{
+  background:var(--white);border:1px solid var(--border-light);padding:7px 16px;
+  border-radius:24px;font-size:13px;color:var(--text-body);transition:all .3s var(--ease);cursor:default;
+}
+.zone-tag:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-bg);transform:translateY(-2px)}
+.zone-cta{
+  background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius);
+  padding:28px;margin-top:28px;box-shadow:var(--shadow-sm);transition:all .4s var(--ease);
+}
+.zone-cta:hover{box-shadow:var(--shadow);border-color:rgba(232,118,42,.2)}
+.zone-cta h5{font-size:16px;margin-bottom:8px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
+.zone-cta p{font-size:13px;color:var(--text-muted);margin-bottom:18px;line-height:1.6}
 
-/* CONTACT (white) */
-.contact{background:var(--white);padding:80px 0}
+/* ═══ CONTACT ═══ */
+.contact{background:var(--white);padding:90px 0}
 .contact .section-title{color:var(--text-dark)}
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
-.contact-form{background:var(--white);border:1px solid var(--border-light);border-radius:16px;padding:36px;box-shadow:var(--shadow-lg)}
-.contact-form h3{font-size:22px;margin-bottom:24px;color:var(--text-dark)}
-.contact-form .btn-primary{width:100%;justify-content:center;padding:14px;font-size:15px}
-.contact-info-list{display:flex;flex-direction:column;gap:24px}
-.contact-info-item{display:flex;gap:16px;align-items:flex-start}
-.contact-info-icon{width:48px;height:48px;background:var(--orange-bg2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.contact-info-icon svg{color:var(--orange)}
+.contact-form{
+  background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-lg);
+  padding:40px;box-shadow:var(--shadow-lg);transition:all .5s var(--ease);
+}
+.contact-form:hover{box-shadow:0 16px 50px rgba(0,0,0,.12)}
+.contact-form h3{font-size:24px;margin-bottom:28px;color:var(--text-dark)}
+.contact-form .btn-primary{width:100%;justify-content:center;padding:15px;font-size:15px}
+.contact-info-list{display:flex;flex-direction:column;gap:28px}
+.contact-info-item{display:flex;gap:16px;align-items:flex-start;transition:transform .3s var(--ease)}
+.contact-info-item:hover{transform:translateX(4px)}
+.contact-info-icon{
+  width:50px;height:50px;background:var(--orange-bg2);border-radius:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .4s var(--ease-spring);
+}
+.contact-info-item:hover .contact-info-icon{background:var(--orange);transform:scale(1.05)}
+.contact-info-icon svg{color:var(--orange);transition:color .3s var(--ease)}
+.contact-info-item:hover .contact-info-icon svg{color:#fff}
 .contact-info-item h5{font-size:14px;font-weight:700;margin-bottom:4px;font-family:'DM Sans';color:var(--text-dark)}
 .contact-info-item p{font-size:14px;color:var(--text-body);line-height:1.5}
-.contact-info-item a{color:var(--orange);font-weight:600}
-.hours-card{background:var(--light-bg);border:1px solid var(--border-light);border-radius:14px;padding:24px;margin-top:24px}
-.hours-card h4{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:16px;font-family:'DM Sans';font-weight:700;color:var(--text-dark)}
+.contact-info-item a{color:var(--orange);font-weight:600;transition:color .3s var(--ease)}
+.contact-info-item a:hover{color:var(--orange-dark)}
+.hours-card{
+  background:var(--light-bg);border:1px solid var(--border-light);border-radius:var(--radius);
+  padding:28px;margin-top:28px;
+}
+.hours-card h4{
+  display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:18px;
+  font-family:'DM Sans';font-weight:700;color:var(--text-dark);
+}
 .hours-card h4 svg{color:var(--orange)}
-.hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light);font-size:14px}
+.hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-light);font-size:14px}
 .hours-row:last-child{border-bottom:none}
-.hours-row span:first-child{color:var(--text-body)}
-.hours-row span:last-child{font-weight:600;color:var(--text-dark)}
+.hours-row span:first-child{color:var(--text-body)}.hours-row span:last-child{font-weight:600;color:var(--text-dark)}
 
-/* FOOTER (dark) */
-.footer{background:var(--darker);border-top:1px solid var(--border-dark);padding:60px 0 24px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.footer-brand p{font-size:13px;color:var(--text-white-mut);line-height:1.7;margin-top:12px;margin-bottom:16px}
+/* ═══ FOOTER ═══ */
+.footer{background:var(--darker);border-top:1px solid var(--border-dark);padding:64px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.footer-brand p{font-size:13px;color:var(--text-white-mut);line-height:1.7;margin-top:14px;margin-bottom:18px}
 .footer-social{display:flex;gap:10px}
-.footer-social a{width:36px;height:36px;border-radius:8px;background:var(--card-dark);border:1px solid var(--border-dark);display:flex;align-items:center;justify-content:center;transition:all .3s}
-.footer-social a:hover{background:var(--orange);border-color:var(--orange)}
-.footer-social a svg{color:var(--text-white-sec);width:16px}.footer-social a:hover svg{color:#fff}
-.footer-col h4{font-size:15px;font-weight:700;margin-bottom:18px;font-family:'DM Sans';color:var(--text-white)}
-.footer-col ul{list-style:none}.footer-col li{margin-bottom:10px}
-.footer-col a{font-size:13px;color:var(--text-white-mut);transition:color .3s}.footer-col a:hover{color:var(--orange)}
-.footer-bottom{border-top:1px solid var(--border-dark);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-white-mut)}
-.footer-bottom a{color:var(--text-white-mut);transition:color .3s}.footer-bottom a:hover{color:var(--orange)}
+.footer-social a{
+  width:38px;height:38px;border-radius:10px;background:var(--card-dark);
+  border:1px solid var(--border-dark);display:flex;align-items:center;
+  justify-content:center;transition:all .4s var(--ease);
+}
+.footer-social a:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-3px)}
+.footer-social a svg{color:var(--text-white-sec);width:16px;transition:color .3s var(--ease)}.footer-social a:hover svg{color:#fff}
+.footer-col h4{font-size:15px;font-weight:700;margin-bottom:20px;font-family:'DM Sans';color:var(--text-white)}
+.footer-col ul{list-style:none}.footer-col li{margin-bottom:11px}
+.footer-col a{font-size:13px;color:var(--text-white-mut);transition:all .3s var(--ease);display:inline-flex;align-items:center;gap:0}
+.footer-col a:hover{color:var(--orange);transform:translateX(3px)}
+.footer-bottom{
+  border-top:1px solid var(--border-dark);padding-top:24px;display:flex;
+  justify-content:space-between;align-items:center;font-size:12px;color:var(--text-white-mut);
+}
+.footer-bottom a{color:var(--text-white-mut);transition:color .3s var(--ease)}.footer-bottom a:hover{color:var(--orange)}
 
-/* CHATBOT */
-.chatbot-btn{position:fixed;bottom:28px;right:28px;z-index:9999;width:60px;height:60px;border-radius:50%;background:var(--orange);border:none;cursor:pointer;box-shadow:0 6px 24px rgba(232,118,42,.4);display:flex;align-items:center;justify-content:center;transition:all .3s}
-.chatbot-btn:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(232,118,42,.5)}
-.chatbot-btn svg{color:#fff}
-.chatbot-btn .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;background:#22c55e;border-radius:50%;border:3px solid var(--white)}
-.chatbot-window{position:fixed;bottom:100px;right:28px;z-index:9998;width:380px;max-height:540px;background:var(--white);border-radius:20px;box-shadow:0 12px 48px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border-light);animation:chatIn .3s ease}
-.chatbot-window.open{display:flex}
-@keyframes chatIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-.chat-header{background:var(--dark);padding:18px 20px;display:flex;align-items:center;gap:12px}
-.chat-header-avatar{width:40px;height:40px;background:var(--orange);border-radius:10px;display:flex;align-items:center;justify-content:center}
+/* ═══ CHATBOT ═══ */
+.chatbot-btn{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  width:62px;height:62px;border-radius:50%;background:var(--orange);
+  border:none;cursor:pointer;box-shadow:0 8px 28px rgba(232,118,42,.4);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .4s var(--ease-spring);
+}
+.chatbot-btn:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(232,118,42,.5)}
+.chatbot-btn:active{transform:scale(.95)}
+.chatbot-btn svg{color:#fff;transition:transform .4s var(--ease-spring)}
+.chatbot-btn:hover svg{transform:rotate(15deg)}
+.chatbot-btn .dot{
+  position:absolute;top:2px;right:2px;width:16px;height:16px;
+  background:#22c55e;border-radius:50%;border:3px solid var(--white);
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+
+.chatbot-window{
+  position:fixed;bottom:102px;right:28px;z-index:9998;
+  width:390px;max-height:560px;background:var(--white);
+  border-radius:var(--radius-lg);box-shadow:0 16px 56px rgba(0,0,0,.2);
+  display:none;flex-direction:column;overflow:hidden;
+  border:1px solid var(--border-light);
+}
+.chatbot-window.open{display:flex;animation:chatSlideIn .4s var(--ease-out)}
+@keyframes chatSlideIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.chat-header{background:var(--dark);padding:18px 22px;display:flex;align-items:center;gap:14px}
+.chat-header-avatar{width:42px;height:42px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center}
 .chat-header-info h4{font-size:15px;font-weight:700;font-family:'DM Sans';color:var(--text-white)}
-.chat-header-info span{font-size:12px;color:var(--text-white-mut);display:flex;align-items:center;gap:4px}
-.online-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;display:inline-block}
-.chat-close{margin-left:auto;background:0 0;border:none;cursor:pointer;color:var(--text-white-mut);transition:color .3s;padding:4px}
-.chat-close:hover{color:var(--text-white)}
-.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:260px;max-height:300px;background:var(--light-bg)}
-.chat-msg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;animation:msgIn .3s ease}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.chat-msg.bot{background:var(--white);color:var(--text-dark);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.chat-msg.user{background:var(--orange);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.chat-msg.typing{display:flex;gap:4px;padding:14px 20px}
-.typing-dot{width:7px;height:7px;background:var(--text-muted);border-radius:50%;animation:typBounce 1.2s infinite}
-.typing-dot:nth-child(2){animation-delay:.2s}
-.typing-dot:nth-child(3){animation-delay:.4s}
-@keyframes typBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
-.chat-suggestions{padding:0 20px 16px;display:flex;flex-direction:column;gap:6px;background:var(--light-bg);max-height:160px;overflow-y:auto}
-.chat-suggestions button{background:var(--white);border:1px solid var(--border-light);border-radius:10px;padding:10px 14px;font-size:13px;font-family:'DM Sans';color:var(--text-dark);cursor:pointer;transition:all .3s;text-align:left;display:flex;align-items:center;gap:8px}
-.chat-suggestions button:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-bg)}
+.chat-header-info span{font-size:12px;color:var(--text-white-mut);display:flex;align-items:center;gap:5px}
+.online-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;display:inline-block}
+.chat-close{margin-left:auto;background:0 0;border:none;cursor:pointer;color:var(--text-white-mut);transition:all .3s var(--ease);padding:4px;border-radius:6px}
+.chat-close:hover{color:var(--text-white);background:rgba(255,255,255,.08)}
+
+.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:240px;max-height:290px;background:var(--light-bg)}
+.chat-body::-webkit-scrollbar{width:4px}.chat-body::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
+.chat-msg{max-width:82%;padding:13px 18px;border-radius:18px;font-size:14px;line-height:1.55}
+.chat-msg.bot{
+  background:var(--white);color:var(--text-dark);align-self:flex-start;
+  border-bottom-left-radius:6px;box-shadow:var(--shadow-sm);
+  animation:msgSlideLeft .4s var(--ease-out);
+}
+.chat-msg.user{
+  background:var(--orange);color:#fff;align-self:flex-end;
+  border-bottom-right-radius:6px;
+  animation:msgSlideRight .3s var(--ease-out);
+}
+@keyframes msgSlideLeft{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes msgSlideRight{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.chat-msg.typing{display:flex;gap:5px;padding:15px 22px}
+.typing-dot{width:7px;height:7px;background:#bbb;border-radius:50%;animation:typBounce 1.4s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typBounce{0%,60%,100%{transform:translateY(0);background:#bbb}30%{transform:translateY(-8px);background:var(--orange)}}
+
+.chat-suggestions{padding:4px 20px 16px;display:flex;flex-direction:column;gap:6px;background:var(--light-bg);max-height:180px;overflow-y:auto}
+.chat-suggestions::-webkit-scrollbar{width:3px}.chat-suggestions::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px}
+.chat-suggestions button{
+  background:var(--white);border:1px solid var(--border-light);border-radius:12px;
+  padding:11px 16px;font-size:13px;font-family:'DM Sans';color:var(--text-dark);
+  cursor:pointer;transition:all .3s var(--ease);text-align:left;display:flex;align-items:center;gap:10px;
+}
+.chat-suggestions button:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-bg);transform:translateX(4px)}
 .chat-suggestions button svg{color:var(--orange);flex-shrink:0}
+
 .chat-input-bar{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--border-light);background:var(--white)}
-.chat-input-bar input{flex:1;padding:10px 14px;background:var(--light-bg);border:1px solid var(--border-light);border-radius:10px;font-size:14px;font-family:'DM Sans';color:var(--text-dark);outline:none;transition:border-color .3s}
-.chat-input-bar input:focus{border-color:var(--orange)}
+.chat-input-bar input{
+  flex:1;padding:11px 16px;background:var(--light-bg);border:1px solid var(--border-light);
+  border-radius:12px;font-size:14px;font-family:'DM Sans';color:var(--text-dark);
+  outline:none;transition:all .3s var(--ease);
+}
+.chat-input-bar input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,118,42,.08)}
 .chat-input-bar input::placeholder{color:var(--text-muted)}
-.chat-send{width:40px;height:40px;border-radius:10px;background:var(--orange);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
-.chat-send:hover{background:var(--orange-dark)}
+.chat-send{
+  width:42px;height:42px;border-radius:12px;background:var(--orange);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s var(--ease-spring);
+}
+.chat-send:hover{background:var(--orange-dark);transform:scale(1.08)}
+.chat-send:active{transform:scale(.95)}
 .chat-send svg{color:#fff}
 
-/* ANIMATIONS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.fade-up{opacity:0;animation:fadeUp .7s ease forwards}
-.fade-up.d1{animation-delay:.1s}.fade-up.d2{animation-delay:.2s}.fade-up.d3{animation-delay:.3s}.fade-up.d4{animation-delay:.4s}.fade-up.d5{animation-delay:.5s}
-
-/* RESPONSIVE */
-@media(max-width:1024px){.hero .container{grid-template-columns:1fr}.quote-form{max-width:480px}.services-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){.nav-links,.nav-cta{display:none}.mobile-toggle{display:flex}.hero{padding:48px 0 60px}.hero-content h1{font-size:32px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}.why-grid,.testimonials-grid{grid-template-columns:1fr}.zone-content,.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.section-title{font-size:28px}.services-grid,.gallery-grid{grid-template-columns:1fr}.hero-buttons{flex-direction:column}.footer-bottom{flex-direction:column;gap:8px;text-align:center}.chatbot-window{width:calc(100% - 32px);right:16px;bottom:96px}.top-bar-right{display:none}}
-.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--dark);border-bottom:1px solid var(--border-dark);padding:24px;gap:18px;z-index:999}
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){
+  .hero .container{grid-template-columns:1fr}.quote-form{max-width:480px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}.mobile-toggle{display:flex}
+  .hero{padding:56px 0 64px}.hero-content h1{font-size:34px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .why-grid,.testimonials-grid,.services-grid,.gallery-grid{grid-template-columns:1fr}
+  .zone-content,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  .section-title{font-size:28px}
+  .hero-buttons{flex-direction:column}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+  .chatbot-window{width:calc(100% - 32px);right:16px;bottom:100px}
+  .top-bar-right{display:none}
+}
+.nav-links.open{
+  display:flex!important;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+  background:var(--dark);border-bottom:1px solid var(--border-dark);padding:28px 24px;gap:20px;z-index:999;
+  animation:navDrop .3s var(--ease-out);
+}
+@keyframes navDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -251,7 +455,7 @@ a{text-decoration:none;color:inherit}
 </div><div class="top-bar-right">Certification Professionnel du Gaz (PG)</div></div></div>
 
 <!-- NAVBAR -->
-<nav class="navbar"><div class="container">
+<nav class="navbar" id="navbar"><div class="container">
 <a href="#" class="logo"><div class="logo-icon"><svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/><path d="M12 18a3 3 0 0 0 3-3c0-2-3-5-3-5s-3 3-3 5a3 3 0 0 0 3 3z" fill="white" stroke="none"/></svg></div><div class="logo-text"><h2>AGPC</h2><span>Chauffage &amp; Gaz</span></div></a>
 <ul class="nav-links" id="navLinks"><li><a href="#services">Nos Services</a></li><li><a href="#why">Pourquoi Nous</a></li><li><a href="#gallery">Réalisations</a></li><li><a href="#testimonials">Avis</a></li><li><a href="#zone">Zone</a></li><li><a href="#contact">Contact</a></li></ul>
 <div class="nav-cta"><a href="tel:0616318269" class="nav-phone"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 16 31 82 69</a><a href="#contact" class="btn-primary">Devis Gratuit</a></div>
@@ -260,20 +464,20 @@ a{text-decoration:none;color:inherit}
 
 <!-- HERO -->
 <section class="hero"><div class="container">
-<div class="hero-content fade-up">
-<h1>AGPC SARL —<br>Chauffage au Gaz<br>à <span class="highlight">Caluire-et-Cuire</span><br>et sa région</h1>
-<p>AGPC accompagne les particuliers dans le choix, la vente et l'installation de systèmes de chauffage au gaz, pour un confort optimal tout au long de l'année. Certifiés Professionnel du Gaz.</p>
-<div class="hero-buttons">
+<div class="hero-content">
+<h1 class="reveal">AGPC SARL —<br>Chauffage au Gaz<br>à <span class="highlight">Caluire-et-Cuire</span><br>et sa région</h1>
+<p class="reveal stagger-1">AGPC accompagne les particuliers dans le choix, la vente et l'installation de systèmes de chauffage au gaz, pour un confort optimal tout au long de l'année. Certifiés Professionnel du Gaz.</p>
+<div class="hero-buttons reveal stagger-2">
 <a href="#contact" class="btn-primary"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Demander un Devis Gratuit</a>
 <a href="tel:0616318269" class="btn-outline-dark"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 16 31 82 69</a>
 </div>
-<div class="hero-badges">
+<div class="hero-badges reveal stagger-3">
 <div class="hero-badge"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Certifié PG</div>
 <div class="hero-badge"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>Intervention rapide</div>
 <div class="hero-badge"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Garantie décennale</div>
 </div>
 </div>
-<div class="quote-form fade-up d2">
+<div class="quote-form reveal-right stagger-2">
 <h3>Devis Gratuit en 48h</h3><p class="subtitle">Réponse rapide et sans engagement</p>
 <div class="form-row"><div class="form-group"><input type="text" placeholder="Nom*"></div><div class="form-group"><input type="text" placeholder="Prénom*"></div></div>
 <div class="form-group"><input type="tel" placeholder="Téléphone*"></div>
@@ -284,101 +488,99 @@ a{text-decoration:none;color:inherit}
 </div>
 </div></section>
 
-<!-- SERVICES (white) -->
+<!-- SERVICES -->
 <section class="services" id="services"><div class="container">
-<div class="section-label"><span>NOS PRESTATIONS</span></div>
-<h2 class="section-title">Des solutions complètes pour votre chauffage</h2>
-<p class="section-subtitle sub-light">Installation, entretien et dépannage — AGPC met son expertise de chauffagiste certifié au service de votre confort thermique.</p>
+<div class="section-label reveal"><span>NOS PRESTATIONS</span></div>
+<h2 class="section-title reveal">Des solutions complètes pour votre chauffage</h2>
+<p class="section-subtitle sub-light reveal">Installation, entretien et dépannage — AGPC met son expertise de chauffagiste certifié au service de votre confort thermique.</p>
 <div class="services-grid">
-<div class="service-card fade-up"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/></svg></div><h4>Installation Chaudière Gaz</h4><p>Pose de chaudières gaz à condensation haute performance pour une efficacité énergétique optimale.</p></div>
-<div class="service-card fade-up d1"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h4>Entretien & Maintenance</h4><p>Contrats d'entretien annuel obligatoire, vérification de sécurité et optimisation des performances.</p></div>
-<div class="service-card fade-up d2"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Dépannage Rapide</h4><p>Intervention rapide en cas de panne. Diagnostic précis et réparation efficace de vos équipements gaz.</p></div>
-<div class="service-card fade-up d3"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h4>Radiateurs & Planchers</h4><p>Installation de radiateurs et planchers chauffants pour une chaleur homogène dans toute la maison.</p></div>
-</div>
-<div class="services-grid" style="max-width:600px">
-<div class="service-card fade-up d4"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h4>Mise en Conformité Gaz</h4><p>Diagnostic et mise aux normes de vos installations. Certificat de conformité PG délivré.</p></div>
-<div class="service-card fade-up d5"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h4>Conseil & Accompagnement</h4><p>Étude personnalisée et accompagnement dans les démarches d'aides financières.</p></div>
+<div class="service-card reveal stagger-1"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/></svg></div><h4>Installation Chaudière Gaz</h4><p>Pose de chaudières gaz à condensation haute performance pour une efficacité énergétique optimale.</p></div>
+<div class="service-card reveal stagger-2"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h4>Entretien & Maintenance</h4><p>Contrats d'entretien annuel obligatoire, vérification de sécurité et optimisation des performances.</p></div>
+<div class="service-card reveal stagger-3"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Dépannage Rapide</h4><p>Intervention rapide en cas de panne. Diagnostic précis et réparation efficace de vos équipements gaz.</p></div>
+<div class="service-card reveal stagger-4"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h4>Radiateurs & Planchers Chauffants</h4><p>Installation de radiateurs et planchers chauffants pour une chaleur homogène dans toute la maison.</p></div>
+<div class="service-card reveal stagger-5"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h4>Mise en Conformité Gaz</h4><p>Diagnostic et mise aux normes de vos installations existantes. Certificat de conformité PG délivré.</p></div>
+<div class="service-card reveal stagger-6"><div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h4>Conseil & Accompagnement</h4><p>Étude personnalisée de vos besoins et accompagnement dans les démarches d'aides financières.</p></div>
 </div>
 </div></section>
 
 <!-- STATS -->
 <section class="stats"><div class="container"><div class="stats-grid">
-<div class="stat-item"><h3>10<sub>+</sub></h3><p>Années d'expérience</p></div>
-<div class="stat-item"><h3>500<sub>+</sub></h3><p>Chaudières installées</p></div>
-<div class="stat-item"><h3>98<sub>%</sub></h3><p>Clients satisfaits</p></div>
-<div class="stat-item"><h3>48<sub>h</sub></h3><p>Délai de devis</p></div>
+<div class="stat-item reveal stagger-1"><h3>10<sub>+</sub></h3><p>Années d'expérience</p></div>
+<div class="stat-item reveal stagger-2"><h3>500<sub>+</sub></h3><p>Chaudières installées</p></div>
+<div class="stat-item reveal stagger-3"><h3>98<sub>%</sub></h3><p>Clients satisfaits</p></div>
+<div class="stat-item reveal stagger-4"><h3>48<sub>h</sub></h3><p>Délai de devis</p></div>
 </div></div></section>
 
-<!-- WHY US (dark) -->
+<!-- WHY US -->
 <section class="why-us" id="why"><div class="container">
-<div class="section-label"><span>POURQUOI NOUS CHOISIR</span></div>
-<h2 class="section-title">L'expertise certifiée au service de votre confort</h2>
-<p class="section-subtitle sub-dark">Chaque installation répond à des normes strictes grâce à notre certification Professionnel du Gaz.</p>
+<div class="section-label reveal"><span>POURQUOI NOUS CHOISIR</span></div>
+<h2 class="section-title reveal">L'expertise certifiée au service de votre confort</h2>
+<p class="section-subtitle sub-dark reveal">Chaque installation répond à des normes strictes grâce à notre certification Professionnel du Gaz.</p>
 <div class="why-grid">
-<div class="why-card fade-up"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Certification PG</h4><p>Professionnel du Gaz certifié, gage de conformité et de sécurité pour chaque intervention.</p></div>
-<div class="why-card fade-up d1"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h4>Devis Détaillé & Transparent</h4><p>Un devis clair sous 48h, sans surprise ni frais cachés. Transparence totale.</p></div>
-<div class="why-card fade-up d2"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h4>Réactivité & Ponctualité</h4><p>Intervention dans les meilleurs délais avec respect des créneaux horaires convenus.</p></div>
+<div class="why-card reveal stagger-1"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Certification PG</h4><p>Professionnel du Gaz certifié, gage de conformité et de sécurité pour chaque intervention.</p></div>
+<div class="why-card reveal stagger-2"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h4>Devis Détaillé & Transparent</h4><p>Un devis clair sous 48h, sans surprise ni frais cachés. Transparence totale.</p></div>
+<div class="why-card reveal stagger-3"><div class="why-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h4>Réactivité & Ponctualité</h4><p>Intervention dans les meilleurs délais avec respect des créneaux horaires convenus.</p></div>
 </div>
 </div></section>
 
-<!-- GALLERY (light bg) -->
+<!-- GALLERY -->
 <section class="gallery" id="gallery"><div class="container">
-<div class="section-label"><span>NOS RÉALISATIONS</span></div>
-<h2 class="section-title">Nos chantiers en images</h2>
-<p class="section-subtitle sub-light">Quelques installations récentes à Caluire-et-Cuire et dans la métropole lyonnaise.</p>
+<div class="section-label reveal"><span>NOS RÉALISATIONS</span></div>
+<h2 class="section-title reveal">Nos chantiers en images</h2>
+<p class="section-subtitle sub-light reveal">Quelques installations récentes à Caluire-et-Cuire et dans la métropole lyonnaise.</p>
 <div class="gallery-grid">
-<div class="gallery-item"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/></svg><span style="font-size:12px;color:#888">Chaudière condensation</span></div><div class="overlay"><span>Installation chaudière</span></div></div>
-<div class="gallery-item"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span style="font-size:12px;color:#888">Radiateurs design</span></div><div class="overlay"><span>Radiateurs</span></div></div>
-<div class="gallery-item"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span style="font-size:12px;color:#888">Entretien annuel</span></div><div class="overlay"><span>Entretien</span></div></div>
-<div class="gallery-item"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg><span style="font-size:12px;color:#888">Mise en conformité</span></div><div class="overlay"><span>Conformité gaz</span></div></div>
+<div class="gallery-item reveal-scale stagger-1"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/></svg><span style="font-size:12px;color:#999">Chaudière condensation</span></div><div class="overlay"><span>Installation chaudière</span></div></div>
+<div class="gallery-item reveal-scale stagger-2"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span style="font-size:12px;color:#999">Radiateurs design</span></div><div class="overlay"><span>Radiateurs</span></div></div>
+<div class="gallery-item reveal-scale stagger-3"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span style="font-size:12px;color:#999">Entretien annuel</span></div><div class="overlay"><span>Entretien</span></div></div>
+<div class="gallery-item reveal-scale stagger-4"><div class="g-inner"><svg width="40" height="40" fill="none" stroke="#E8762A" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg><span style="font-size:12px;color:#999">Mise en conformité</span></div><div class="overlay"><span>Conformité gaz</span></div></div>
 </div>
-<div style="text-align:center"><a href="#contact" class="btn-outline-light">Voir toutes nos réalisations</a></div>
+<div style="text-align:center" class="reveal"><a href="#contact" class="btn-outline-light">Voir toutes nos réalisations</a></div>
 </div></section>
 
-<!-- TESTIMONIALS (white) -->
+<!-- TESTIMONIALS -->
 <section class="testimonials" id="testimonials"><div class="container">
-<div class="section-label"><span>AVIS CLIENTS</span></div>
-<h2 class="section-title">Ce que disent nos clients</h2>
-<p class="section-subtitle sub-light">La satisfaction de nos clients est notre meilleure carte de visite.</p>
+<div class="section-label reveal"><span>AVIS CLIENTS</span></div>
+<h2 class="section-title reveal">Ce que disent nos clients</h2>
+<p class="section-subtitle sub-light reveal">La satisfaction de nos clients est notre meilleure carte de visite.</p>
 <div class="testimonials-grid">
-<div class="testimonial-card fade-up"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Travail impeccable ! L'équipe d'AGPC a su nous conseiller sur la chaudière la plus adaptée. Installation soignée et propre. Je recommande vivement ! »</blockquote><div class="testimonial-author"><div class="author-avatar">ML</div><div class="author-info"><h5>Marie L.</h5><span>Caluire-et-Cuire</span></div></div></div>
-<div class="testimonial-card fade-up d1"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Intervention urgente un samedi pour une panne. L'équipe est arrivée rapidement et a résolu le problème en un temps record. Professionnalisme exemplaire. »</blockquote><div class="testimonial-author"><div class="author-avatar">PT</div><div class="author-info"><h5>Pierre T.</h5><span>Rillieux-la-Pape</span></div></div></div>
-<div class="testimonial-card fade-up d2"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Remplacement de notre vieille chaudière par un modèle à condensation. Nous économisons énormément sur notre facture de gaz. Merci AGPC ! »</blockquote><div class="testimonial-author"><div class="author-avatar">SD</div><div class="author-info"><h5>Sophie D.</h5><span>Lyon 4ème</span></div></div></div>
+<div class="testimonial-card reveal stagger-1"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Travail impeccable ! L'équipe d'AGPC a su nous conseiller sur la chaudière la plus adaptée. Installation soignée et propre. Je recommande vivement ! »</blockquote><div class="testimonial-author"><div class="author-avatar">ML</div><div class="author-info"><h5>Marie L.</h5><span>Caluire-et-Cuire</span></div></div></div>
+<div class="testimonial-card reveal stagger-2"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Intervention urgente un samedi pour une panne. L'équipe est arrivée rapidement et a résolu le problème en un temps record. Professionnalisme exemplaire. »</blockquote><div class="testimonial-author"><div class="author-avatar">PT</div><div class="author-info"><h5>Pierre T.</h5><span>Rillieux-la-Pape</span></div></div></div>
+<div class="testimonial-card reveal stagger-3"><div class="stars"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><blockquote>« Remplacement de notre vieille chaudière par un modèle à condensation. Nous économisons énormément sur notre facture de gaz. Merci AGPC ! »</blockquote><div class="testimonial-author"><div class="author-avatar">SD</div><div class="author-info"><h5>Sophie D.</h5><span>Lyon 4ème</span></div></div></div>
 </div>
 </div></section>
 
-<!-- ZONE (light bg) -->
+<!-- ZONE -->
 <section class="zone" id="zone"><div class="container">
-<div class="section-label"><span>ZONE D'INTERVENTION</span></div>
-<h2 class="section-title">Nous intervenons dans le Grand Lyon</h2>
-<p class="section-subtitle sub-light">Basés à Caluire-et-Cuire, nous nous déplaçons dans toute la métropole de Lyon.</p>
+<div class="section-label reveal"><span>ZONE D'INTERVENTION</span></div>
+<h2 class="section-title reveal">Nous intervenons dans le Grand Lyon</h2>
+<p class="section-subtitle sub-light reveal">Basés à Caluire-et-Cuire, nous nous déplaçons dans toute la métropole de Lyon.</p>
 <div class="zone-content">
-<div class="zone-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11137.1!2d4.8444!3d45.7956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4eaa4e0a5c6d3%3A0x408ab2ae4bb21f0!2s69300%20Caluire-et-Cuire!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen loading="lazy"></iframe></div>
-<div class="zone-info">
+<div class="zone-map reveal-left"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11137.1!2d4.8444!3d45.7956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4eaa4e0a5c6d3%3A0x408ab2ae4bb21f0!2s69300%20Caluire-et-Cuire!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" allowfullscreen loading="lazy"></iframe></div>
+<div class="zone-info reveal-right">
 <h4>Métropole de Lyon</h4>
 <div class="zone-tags"><span class="zone-tag">Caluire-et-Cuire</span><span class="zone-tag">Lyon</span><span class="zone-tag">Villeurbanne</span><span class="zone-tag">Rillieux-la-Pape</span><span class="zone-tag">Sathonay</span><span class="zone-tag">Fontaines-sur-Saône</span><span class="zone-tag">Collonges</span><span class="zone-tag">Écully</span><span class="zone-tag">Tassin</span><span class="zone-tag">Oullins</span><span class="zone-tag">Bron</span><span class="zone-tag">Vénissieux</span></div>
-<div class="zone-cta"><h5>Votre ville n'est pas listée ?</h5><p>Contactez-nous pour vérifier si nous intervenons dans votre secteur.</p><a href="#contact" class="btn-primary" style="font-size:13px;padding:10px 20px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Nous contacter</a></div>
+<div class="zone-cta"><h5>Votre ville n'est pas listée ?</h5><p>Contactez-nous pour vérifier si nous intervenons dans votre secteur.</p><a href="#contact" class="btn-primary" style="font-size:13px;padding:11px 22px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Nous contacter</a></div>
 </div>
 </div>
 </div></section>
 
-<!-- CONTACT (white) -->
+<!-- CONTACT -->
 <section class="contact" id="contact"><div class="container">
-<div class="section-label"><span>CONTACT</span></div>
-<h2 class="section-title">Demandez votre devis gratuit</h2>
-<p class="section-subtitle sub-light">Décrivez votre projet et recevez un devis détaillé sous 48h. Sans engagement.</p>
+<div class="section-label reveal"><span>CONTACT</span></div>
+<h2 class="section-title reveal">Demandez votre devis gratuit</h2>
+<p class="section-subtitle sub-light reveal">Décrivez votre projet et recevez un devis détaillé sous 48h. Sans engagement.</p>
 <div class="contact-grid">
-<div class="contact-form form-light">
+<div class="contact-form form-light reveal-left">
 <h3>Formulaire de contact</h3>
 <div class="form-row"><div class="form-group"><input type="text" placeholder="Prénom*"></div><div class="form-group"><input type="text" placeholder="Nom*"></div></div>
 <div class="form-row"><div class="form-group"><input type="email" placeholder="Email*"></div><div class="form-group"><input type="tel" placeholder="Téléphone*"></div></div>
 <div class="form-group"><input type="text" placeholder="Ville"></div>
 <div class="form-group"><select><option value="">Type de prestation</option><option>Installation chaudière gaz</option><option>Remplacement chaudière</option><option>Entretien annuel</option><option>Dépannage chauffage</option><option>Installation radiateurs</option><option>Mise en conformité gaz</option><option>Autre demande</option></select></div>
-<div class="form-group"><textarea rows="4" placeholder="Décrivez votre projet..." style="width:100%;padding:12px 16px;background:var(--light-bg);border:1px solid var(--border-light);border-radius:8px;color:var(--text-dark);font-size:14px;font-family:'DM Sans';resize:vertical"></textarea></div>
+<div class="form-group"><textarea rows="4" placeholder="Décrivez votre projet..." style="width:100%;padding:13px 16px;background:var(--light-bg);border:1px solid var(--border-light);border-radius:10px;color:var(--text-dark);font-size:14px;font-family:'DM Sans';resize:vertical;transition:all .3s var(--ease)"></textarea></div>
 <div class="form-check"><input type="checkbox" id="rgpd2"><label for="rgpd2">J'accepte que mes données soient utilisées pour me recontacter.</label></div>
 <button class="btn-primary"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="m22 2-11 11"/></svg>Envoyer ma demande de devis</button>
 </div>
-<div>
+<div class="reveal-right">
 <div class="contact-info-list">
 <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><h5>Téléphone</h5><p><a href="tel:0616318269">06 16 31 82 69</a></p></div></div>
 <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><h5>Email</h5><p><a href="mailto:contact@agpc-sarl.fr">contact@agpc-sarl.fr</a></p></div></div>
@@ -388,12 +590,12 @@ a{text-decoration:none;color:inherit}
 <div class="hours-row"><span>Lundi - Vendredi</span><span>8h00 - 18h00</span></div>
 <div class="hours-row"><span>Samedi</span><span>9h00 - 13h00</span></div>
 <div class="hours-row"><span>Dimanche</span><span>Fermé</span></div></div>
-<div style="margin-top:24px;background:var(--light-bg);border:1px solid var(--border-light);border-radius:14px;padding:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="18" height="18" fill="none" stroke="#E8762A" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:14px;font-weight:700;color:var(--text-dark)">Zone d'intervention</span></div><p style="font-size:13px;color:var(--text-muted);line-height:1.5">Caluire-et-Cuire et toute la métropole de Lyon (69)</p></div>
+<div style="margin-top:28px;background:var(--light-bg);border:1px solid var(--border-light);border-radius:var(--radius);padding:22px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg width="18" height="18" fill="none" stroke="#E8762A" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span style="font-size:14px;font-weight:700;color:var(--text-dark)">Zone d'intervention</span></div><p style="font-size:13px;color:var(--text-muted);line-height:1.5">Caluire-et-Cuire et toute la métropole de Lyon (69)</p></div>
 </div>
 </div>
 </div></section>
 
-<!-- FOOTER (dark) -->
+<!-- FOOTER -->
 <footer class="footer"><div class="container">
 <div class="footer-grid">
 <div class="footer-brand"><div class="logo" style="margin-bottom:4px"><div class="logo-icon"><svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/><path d="M12 18a3 3 0 0 0 3-3c0-2-3-5-3-5s-3 3-3 5a3 3 0 0 0 3 3z" fill="white" stroke="none"/></svg></div><div class="logo-text"><h2>AGPC</h2><span>Chauffage &amp; Gaz</span></div></div><p>AGPC SARL — Vente et installation de systèmes de chauffage au gaz. Certifié Professionnel du Gaz.</p><div class="footer-social"><a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a></div></div>
@@ -405,7 +607,7 @@ a{text-decoration:none;color:inherit}
 </div></footer>
 
 <!-- CHATBOT -->
-<button class="chatbot-btn" id="chatToggle" onclick="toggleChat()">
+<button class="chatbot-btn" onclick="toggleChat()">
 <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 <span class="dot"></span>
 </button>
@@ -415,13 +617,13 @@ a{text-decoration:none;color:inherit}
 <div class="chat-header-info"><h4>AGPC Assistance</h4><span><span class="online-dot"></span> En ligne</span></div>
 <button class="chat-close" onclick="toggleChat()"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 </div>
-<div class="chat-body" id="chatBody"><div class="chat-msg bot">Bonjour ! Je suis l'assistant AGPC. Comment puis-je vous aider aujourd'hui ?</div></div>
+<div class="chat-body" id="chatBody"><div class="chat-msg bot">Bonjour ! Je suis l'assistant AGPC. Comment puis-je vous aider ?</div></div>
 <div class="chat-suggestions" id="chatSuggestions">
 <button onclick="askQ(this)" data-q="tarif"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8 10h8"/></svg>Quels sont vos tarifs ?</button>
 <button onclick="askQ(this)" data-q="entretien"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>L'entretien annuel est-il obligatoire ?</button>
 <button onclick="askQ(this)" data-q="delai"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Quel est le délai d'intervention ?</button>
 <button onclick="askQ(this)" data-q="chaudiere"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2c-4 4-7 8-7 12a7 7 0 0 0 14 0c0-4-3-8-7-12z"/></svg>Quelle chaudière choisir ?</button>
-<button onclick="askQ(this)" data-q="aides"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Quelles aides financières existent ?</button>
+<button onclick="askQ(this)" data-q="aides"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Quelles aides financières ?</button>
 <button onclick="askQ(this)" data-q="urgence"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Intervenez-vous en urgence ?</button>
 </div>
 <div class="chat-input-bar">
@@ -431,61 +633,97 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <script>
-const R={
-tarif:"Nos tarifs dépendent du type de prestation (installation, entretien, dépannage). Nous établissons un devis gratuit et personnalisé sous 48h. N'hésitez pas à remplir notre formulaire ou à nous appeler au 06 16 31 82 69 !",
-entretien:"Oui, l'entretien annuel de votre chaudière gaz est obligatoire depuis 2009. Il garantit la sécurité et optimise les performances. Nous proposons des contrats d'entretien à prix compétitif incluant le déplacement et les vérifications complètes.",
-delai:"Pour un entretien ou une installation, nous intervenons sous 48 à 72h. Pour les urgences (panne, fuite), nous faisons notre maximum pour intervenir dans la journée. Appelez-nous au 06 16 31 82 69.",
-chaudiere:"Le choix dépend de la surface, de vos besoins en eau chaude et de votre budget. Nous recommandons les chaudières gaz à condensation (rendement jusqu'à 109%, économie de 20 à 30%). Contactez-nous pour un conseil personnalisé !",
-aides:"Plusieurs aides existent : MaPrimeRénov', la prime CEE, l'éco-prêt à taux zéro, et la TVA réduite à 5,5%. Nous vous accompagnons gratuitement dans toutes ces démarches.",
-urgence:"Oui, nous intervenons en urgence pour les pannes et problèmes de gaz. Appelez-nous au 06 16 31 82 69. Nous intervenons le jour même quand c'est possible, y compris le samedi matin.",
-default:"Merci pour votre question ! Pour une réponse personnalisée, contactez-nous au 06 16 31 82 69 ou remplissez notre formulaire de devis."
+// ═══ REVEAL ON SCROLL ═══
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }});
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el => revealObs.observe(el));
+
+// ═══ NAVBAR SHADOW ON SCROLL ═══
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if(window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  lastScroll = window.scrollY;
+}, { passive: true });
+
+// ═══ SMOOTH SCROLL ═══
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if(t) { t.scrollIntoView({ behavior:'smooth', block:'start' }); document.getElementById('navLinks').classList.remove('open'); }
+  });
+});
+
+// ═══ COUNTER ANIMATION ═══
+function animCounters() {
+  document.querySelectorAll('.stat-item h3').forEach(c => {
+    const t = c.textContent, m = t.match(/(\d+)/);
+    if(!m) return;
+    const tgt = parseInt(m[1]), suf = t.replace(m[1], '');
+    let cur = 0, start = null;
+    const duration = 1800;
+    function step(ts) {
+      if(!start) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      cur = Math.floor(eased * tgt);
+      c.innerHTML = cur + suf;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+const statsObs = new IntersectionObserver(e => {
+  e.forEach(x => { if(x.isIntersecting) { animCounters(); statsObs.unobserve(x.target); }});
+}, { threshold: 0.5 });
+const ss = document.querySelector('.stats'); if(ss) statsObs.observe(ss);
+
+// ═══ CHATBOT ═══
+const R = {
+  tarif:"Nos tarifs dépendent du type de prestation (installation, entretien, dépannage). Nous établissons un devis gratuit et personnalisé sous 48h. Appelez-nous au 06 16 31 82 69 !",
+  entretien:"Oui, l'entretien annuel de votre chaudière gaz est obligatoire depuis 2009. Il garantit la sécurité et optimise les performances. Nous proposons des contrats à prix compétitif.",
+  delai:"Pour un entretien ou une installation, nous intervenons sous 48 à 72h. Pour les urgences, nous faisons notre maximum pour intervenir le jour même. Appelez au 06 16 31 82 69.",
+  chaudiere:"Le choix dépend de la surface, de vos besoins en eau chaude et de votre budget. Nous recommandons les chaudières gaz à condensation (rendement jusqu'à 109%, économie de 20 à 30%).",
+  aides:"Plusieurs aides existent : MaPrimeRénov', la prime CEE, l'éco-prêt à taux zéro, et la TVA réduite à 5,5%. Nous vous accompagnons gratuitement dans ces démarches.",
+  urgence:"Oui, nous intervenons en urgence pour les pannes et problèmes de gaz. Appelez-nous au 06 16 31 82 69. Nous intervenons le jour même quand possible, y compris le samedi.",
+  default:"Merci pour votre question ! Pour une réponse personnalisée, contactez-nous au 06 16 31 82 69 ou remplissez notre formulaire de devis."
 };
-const FU={tarif:["entretien","aides"],entretien:["delai","tarif"],delai:["urgence","tarif"],chaudiere:["aides","tarif"],aides:["chaudiere","entretien"],urgence:["delai","tarif"],default:["tarif","entretien"]};
-const labels={tarif:"Quels sont vos tarifs ?",entretien:"L'entretien est-il obligatoire ?",delai:"Quel est le délai d'intervention ?",chaudiere:"Quelle chaudière choisir ?",aides:"Quelles aides financières existent ?",urgence:"Intervenez-vous en urgence ?",devis:"Demander un devis gratuit"};
+const FU = {tarif:["entretien","aides"],entretien:["delai","tarif"],delai:["urgence","tarif"],chaudiere:["aides","tarif"],aides:["chaudiere","entretien"],urgence:["delai","tarif"],default:["tarif","entretien"]};
+const labels = {tarif:"Quels sont vos tarifs ?",entretien:"L'entretien est-il obligatoire ?",delai:"Quel est le délai d'intervention ?",chaudiere:"Quelle chaudière choisir ?",aides:"Quelles aides financières ?",urgence:"Intervenez-vous en urgence ?",devis:"Demander un devis gratuit"};
 
 function toggleChat(){document.getElementById('chatWindow').classList.toggle('open')}
 function addMsg(t,c){const b=document.getElementById('chatBody'),m=document.createElement('div');m.className='chat-msg '+c;m.textContent=t;b.appendChild(m);b.scrollTop=b.scrollHeight}
 function showTyp(){const b=document.getElementById('chatBody'),m=document.createElement('div');m.className='chat-msg bot typing';m.id='typ';m.innerHTML='<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';b.appendChild(m);b.scrollTop=b.scrollHeight}
 function rmTyp(){const t=document.getElementById('typ');if(t)t.remove()}
-
 function showFU(k){
-const s=document.getElementById('chatSuggestions');
-const ks=FU[k]||FU.default;
-s.innerHTML=ks.map(x=>`<button onclick="askFU('${x}')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>${labels[x]}</button>`).join('')+`<button onclick="askFU('devis')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Demander un devis gratuit</button>`;
+  const s=document.getElementById('chatSuggestions'),ks=FU[k]||FU.default;
+  s.innerHTML=ks.map(x=>`<button onclick="askFU('${x}')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>${labels[x]}</button>`).join('')+`<button onclick="askFU('devis')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Demander un devis gratuit</button>`;
 }
-
-function askQ(btn){const k=btn.getAttribute('data-q'),t=btn.textContent.trim();addMsg(t,'user');showTyp();setTimeout(()=>{rmTyp();addMsg(R[k]||R.default,'bot');showFU(k)},800+Math.random()*600)}
-
+function askQ(btn){const k=btn.getAttribute('data-q'),t=btn.textContent.trim();addMsg(t,'user');showTyp();setTimeout(()=>{rmTyp();addMsg(R[k]||R.default,'bot');showFU(k)},700+Math.random()*500)}
 function askFU(k){
-addMsg(labels[k],'user');showTyp();
-if(k==='devis'){setTimeout(()=>{rmTyp();addMsg("Parfait ! Je vous redirige vers notre formulaire de devis. Vous pouvez aussi nous appeler au 06 16 31 82 69.",'bot');setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'});toggleChat()},1500)},800);return}
-setTimeout(()=>{rmTyp();addMsg(R[k]||R.default,'bot');showFU(k)},800+Math.random()*600);
+  addMsg(labels[k],'user');showTyp();
+  if(k==='devis'){setTimeout(()=>{rmTyp();addMsg("Parfait ! Je vous redirige vers notre formulaire. Vous pouvez aussi appeler le 06 16 31 82 69.",'bot');setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'});toggleChat()},1200)},700);return}
+  setTimeout(()=>{rmTyp();addMsg(R[k]||R.default,'bot');showFU(k)},700+Math.random()*500);
 }
-
 function sendMsg(){
-const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;addMsg(t,'user');i.value='';showTyp();
-let k='default';const l=t.toLowerCase();
-if(/tarif|prix|co[uû]t|combien/.test(l))k='tarif';
-else if(/entretien|maintenance|r[eé]vision|obligatoire/.test(l))k='entretien';
-else if(/d[eé]lai|quand|disponib|rdv|rendez/.test(l))k='delai';
-else if(/chaudi[eè]re|marque|mod[eè]le|condensation/.test(l))k='chaudiere';
-else if(/aide|prime|subvention|maprime|r[eé]nov|financement/.test(l))k='aides';
-else if(/urgence|urgent|panne|fuite|d[eé]pannage/.test(l))k='urgence';
-else if(/bonjour|salut|hello|bonsoir/.test(l))k='_hello';
-else if(/merci|super|parfait|top/.test(l))k='_thanks';
-else if(/zone|secteur|o[uù]|d[eé]place/.test(l))k='_zone';
-else if(/devis/.test(l))k='_devis';
-const sp={_hello:"Bonjour ! Comment puis-je vous aider ? Vous avez un projet de chauffage ou une question sur nos services ?",_thanks:"Avec plaisir ! N'hésitez pas si vous avez d'autres questions. Bonne journée !",_zone:"Nous intervenons dans toute la métropole de Lyon : Caluire-et-Cuire, Lyon, Villeurbanne, Rillieux-la-Pape, Fontaines-sur-Saône, Écully, Tassin, et bien d'autres. Contactez-nous pour vérifier !",_devis:"Bien sûr ! Remplissez notre formulaire de devis en bas de page ou appelez-nous au 06 16 31 82 69 pour un devis gratuit sous 48h."};
-setTimeout(()=>{rmTyp();addMsg(sp[k]||R[k]||R.default,'bot');if(!k.startsWith('_'))showFU(k)},800+Math.random()*600);
+  const i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;addMsg(t,'user');i.value='';showTyp();
+  let k='default';const l=t.toLowerCase();
+  if(/tarif|prix|co[uû]t|combien/.test(l))k='tarif';
+  else if(/entretien|maintenance|r[eé]vision|obligatoire/.test(l))k='entretien';
+  else if(/d[eé]lai|quand|disponib|rdv|rendez/.test(l))k='delai';
+  else if(/chaudi[eè]re|marque|mod[eè]le|condensation/.test(l))k='chaudiere';
+  else if(/aide|prime|subvention|maprime|r[eé]nov|financement/.test(l))k='aides';
+  else if(/urgence|urgent|panne|fuite|d[eé]pannage/.test(l))k='urgence';
+  else if(/bonjour|salut|hello|bonsoir/.test(l))k='_hello';
+  else if(/merci|super|parfait|top/.test(l))k='_thanks';
+  else if(/zone|secteur|o[uù]|d[eé]place/.test(l))k='_zone';
+  else if(/devis/.test(l))k='_devis';
+  const sp={_hello:"Bonjour ! Comment puis-je vous aider ? Vous avez un projet de chauffage ?",_thanks:"Avec plaisir ! N'hésitez pas si vous avez d'autres questions.",_zone:"Nous intervenons dans toute la métropole de Lyon : Caluire-et-Cuire, Lyon, Villeurbanne, Rillieux-la-Pape, et plus encore !",_devis:"Remplissez notre formulaire en bas de page ou appelez le 06 16 31 82 69 pour un devis gratuit sous 48h."};
+  setTimeout(()=>{rmTyp();addMsg(sp[k]||R[k]||R.default,'bot');if(!k.startsWith('_'))showFU(k)},700+Math.random()*500);
 }
-
-// Scroll animations
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.animationPlayState='running';obs.unobserve(x.target)}})},{threshold:.15});
-document.querySelectorAll('.fade-up').forEach(el=>{el.style.animationPlayState='paused';obs.observe(el)});
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('navLinks').classList.remove('open')}})});
-function animC(){document.querySelectorAll('.stat-item h3').forEach(c=>{const t=c.textContent,m=t.match(/(\d+)/);if(!m)return;const tgt=parseInt(m[1]),suf=t.replace(m[1],'');let cur=0;const inc=tgt/50;const tm=setInterval(()=>{cur+=inc;if(cur>=tgt){cur=tgt;clearInterval(tm)}c.innerHTML=Math.floor(cur)+suf},30)})}
-const sObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){animC();sObs.unobserve(x.target)}})},{threshold:.5});
-const ss=document.querySelector('.stats');if(ss)sObs.observe(ss);
 </script>
 </body>
 </html>
